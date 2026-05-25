@@ -177,6 +177,28 @@ Expected:
 
 `frontend/vercel.json` already handles React Router SPA rewrites.
 
+### 5.1b Deploy frontend on Netlify (alternative)
+
+Repo includes `netlify.toml` at the project root. In [Netlify](https://app.netlify.com):
+
+| Setting | Value |
+|---------|--------|
+| **Base directory** | `frontend` *(or leave empty — `netlify.toml` sets `base = "frontend"`)* |
+| **Build command** | `npm run build` |
+| **Publish directory** | `dist` |
+
+**Environment variable** (Site settings → Environment variables):
+
+| Key | Value |
+|-----|--------|
+| `VITE_API_URL` | `https://YOUR-RENDER-APP.onrender.com/api` |
+
+Then **Trigger deploy** → **Clear cache and deploy site**.
+
+`frontend/public/_redirects` fixes **Page not found** on `/login`, `/dashboard`, etc.
+
+---
+
 ### 5.2 Vercel environment variables
 
 **Settings → Environment Variables** (Production):
